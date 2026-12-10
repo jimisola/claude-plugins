@@ -1,7 +1,7 @@
 {
   "name": "github-tools",
-  "description": "GitHub tools \u2014 attach images and video to PRs and issues from the command line, merge pull requests once they are genuinely ready, run an org on safe-settings, bring repos onto gated Renovate auto-merge, and keep Actions secrets in environments only their refs can reach.",
-  "version": "1.7.0",
+  "description": "GitHub tools \u2014 attach images and video to PRs and issues from the command line, merge pull requests once they are genuinely ready, run an org on safe-settings, bring repos onto gated Renovate auto-merge, keep Actions secrets in environments only their refs can reach, and sweep every repo you own to merge ready PRs and cut releases.",
+  "version": "1.8.0",
   "author": {
     "name": "jimisola"
   },
@@ -10,6 +10,7 @@
     "./skills/safe-settings/",
     "./skills/merge-ready/",
     "./skills/renovate-automerge/",
-    "./skills/actions-secrets/"
+    "./skills/actions-secrets/",
+    "./skills/repo-sweep/"
   ]
 }
