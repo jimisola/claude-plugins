@@ -36,7 +36,8 @@ repeated here. What the scripts add for doing it at scale:
   table: merge now / needs rebase / failing / out of scope.
 - `scripts/merge.sh OWNER/REPO N [bypass]` — re-checks all preconditions and
   merges through `merge-async` pinned to the checked SHA. `bypass` only when
-  the scope turned it on.
+  the scope turned it on; without it a PR still awaiting review is skipped, and
+  one with changes requested is skipped either way.
 - `scripts/drive.sh OWNER/REPO [bypass] N...` — for bot PRs: asks the bot to
   rebase if behind (Renovate's checkbox, Dependabot's comment), waits for CI,
   merges when green. It merges only the diff it first saw: if the bot changes

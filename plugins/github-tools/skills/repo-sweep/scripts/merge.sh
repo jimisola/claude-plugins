@@ -6,10 +6,13 @@
 # Exit: 0 merged; 2 retryable skip (behind, mergeability still UNKNOWN);
 # 1 anything else, including a merge that failed or did not finish.
 r=$1; n=$2; bypass=false; [ "$3" = bypass ] && bypass=true
-j=$(gh pr view "$n" -R "$r" --json state,isDraft,mergeable,mergeStateStatus,headRefOid,baseRefName) || { echo "$r#$n SKIP cannot read PR"; exit 2; }
+j=$(gh pr view "$n" -R "$r" --json state,isDraft,mergeable,mergeStateStatus,headRefOid,baseRefName,reviewDecision) || { echo "$r#$n SKIP cannot read PR"; exit 2; }
 [ "$(jq -r .state <<<"$j")" = OPEN ] || { echo "$r#$n SKIP state=$(jq -r .state <<<"$j")"; exit 1; }
 [ "$(jq -r .isDraft <<<"$j")" = false ] || { echo "$r#$n SKIP draft"; exit 1; }
 [ "$(jq -r .mergeable <<<"$j")" = MERGEABLE ] || { echo "$r#$n SKIP mergeable=$(jq -r .mergeable <<<"$j") (UNKNOWN: retry in a few seconds)"; exit 2; }
+review=$(jq -r .reviewDecision <<<"$j")
+[ "$review" != CHANGES_REQUESTED ] || { echo "$r#$n SKIP changes requested"; exit 1; }
+[ "$review" != REVIEW_REQUIRED ] || [ $bypass = true ] || { echo "$r#$n SKIP review required"; exit 1; }
 sha=$(jq -r .headRefOid <<<"$j"); base=$(jq -r .baseRefName <<<"$j")
 [ -z "$EXPECT_SHA" ] || [ "$EXPECT_SHA" = "$sha" ] || { echo "$r#$n SKIP head ${sha:0:8} is not the reviewed ${EXPECT_SHA:0:8}"; exit 1; }
 behind=$(gh api "repos/$r/compare/$base...$sha" -q .behind_by) || { echo "$r#$n SKIP cannot compare"; exit 2; }
